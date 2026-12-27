@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr" data-perf="cinematic" data-theme="hybrid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Küresel Tarih ve Edebiyat Atlası | ChronoSphere v2 (TÜBİTAK)</title>
+  <meta name="description" content="TÜBİTAK 3B Küresel Tarih ve Edebiyat Atlası — Google Earth 3B uydu küresi, sıfır DOM pinli WebGL mimarisi ile 300 küresel durak, taktik savaş simülasyonları ve edebiyat rotaları." />
+  <meta name="theme-color" content="#04070f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- MapLibre GL JS v5.3.0 (Native 3D Globe Projection + Web Worker Vector/Symbol Pipeline) -->
+  <link href="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@5.3.0/dist/maplibre-gl.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/maplibre-gl@5.3.0/dist/maplibre-gl.js'"></script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- SİNEMATİK USTURLAP GİRİŞ KAPISI (YALNIZCA KULLANICI TIKLAYINCA AÇILIR) -->
+  <section id="introGate" aria-label="Giriş Ekranı">
+    <div class="astrolabe-bg" aria-hidden="true">
+      <svg class="astrolabe-svg" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="spin-cw">
+          <circle cx="500" cy="500" r="440" stroke="rgba(212,175,55,0.16)" stroke-width="1.2" />
+          <circle cx="500" cy="500" r="422" stroke="rgba(212,175,55,0.22)" stroke-width="1" stroke-dasharray="4 12" />
+          <line x1="500" y1="30" x2="500" y2="75" stroke="rgba(212,175,55,0.4)" stroke-width="1.4" />
+          <line x1="500" y1="925" x2="500" y2="970" stroke="rgba(212,175,55,0.4)" stroke-width="1.4" />
+          <line x1="30" y1="500" x2="75" y2="500" stroke="rgba(212,175,55,0.4)" stroke-width="1.4" />
+          <line x1="925" y1="500" x2="970" y2="500" stroke="rgba(212,175,55,0.4)" stroke-width="1.4" />
+        </g>
+        <g class="spin-ccw">
+          <circle cx="500" cy="500" r="330" stroke="rgba(212,175,55,0.18)" stroke-width="1.1" stroke-dasharray="18 8 4 8" />
+          <ellipse cx="500" cy="500" rx="250" ry="96" stroke="rgba(212,175,55,0.13)" stroke-width="1" transform="rotate(30 500 500)" />
+          <ellipse cx="500" cy="500" rx="250" ry="96" stroke="rgba(212,175,55,0.13)" stroke-width="1" transform="rotate(-30 500 500)" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="intro-content">
+      <div id="introBadge" class="intro-badge">TÜBİTAK 3B DÜNYA KÜLTÜR MİRASI PROJESİ</div>
+      <h1 id="introTitle" class="intro-title">Küresel Tarih ve Edebiyat Atlası</h1>
+      <p id="introSubtitle" class="intro-subtitle">Yeni Nesil Etkileşimli Mekânsal Keşif ve Taktik Tarih Platformu</p>
+
+      <div class="intro-credits-card">
+        <div id="introAdvisor" class="credit-advisor">Akademik Danışman: Öğr. Gör. Dr. Ayşegül Elçi</div>
+        <div id="introLead" class="credit-lead">PROJE YÜRÜTÜCÜSÜ &amp; GELİŞTİRİCİ: BAYRAM AKPAMUKÇU</div>
+        <div id="introHelp" class="credit-help">yardımlarıyla</div>
+        <div id="introHelperName" class="credit-lead">SAMİ YUSUF MARAL</div>
+      </div>
+
+      <button id="startExploreBtn" type="button" class="btn-explore">
+        <span id="startExploreLabel">Haritayı Keşfet</span>
+        <span>↗</span>
+      </button>
+    </div>
+
+    <div class="intro-footer-bar">
+      <span id="introReadyStatus">ATLAS MOTORU HAZIR • KEŞFETMEK İÇİN TIKLAYIN</span>
+      <span>CHRONOSPHERE v2.0</span>
+    </div>
+  </section>
+
+  <!-- HARİTA SAHNESİ (3B MAPLIBRE KÜRE / 2B DÜZLEM / ULTRA-HAFİF 2B CANVAS) -->
+  <main id="mapStage" aria-label="Etkileşimli Küresel Atlas"></main>
+  <div id="mapTooltip" class="map-tooltip hidden" role="status"></div>
+
+  <!-- ÜST BENTO HUD -->
+  <header class="hud-top-layer">
+    <!-- Sol Üst Kimlik ve Akademik Künye Kartı -->
+    <div class="hud-panel brand-card">
+      <div class="brand-row">
+        <span id="brandProjectBadge" class="brand-badge">TÜBİTAK 3B Projesi</span>
+        <span id="brandStopCounter" class="brand-count">300 Küresel Durak</span>
+      </div>
+      <div id="brandTitleText" class="brand-title">Küresel Tarih ve Edebiyat Atlası</div>
+      <div class="brand-credits">
+        <div id="brandAdvisorText">Danışman: Öğr. Gör. Dr. Ayşegül Elçi</div>
+        <div id="brandCreditsText">Yürütücü &amp; Geliştirici: <strong>Bayram Akpamukçu</strong> • yardımlarıyla <strong>Sami Yusuf Maral</strong></div>
+      </div>
+    </div>
+
+    <!-- Merkez Omni-Bar: Arama, Kategori, Bölge, Keşif Merkezi, Dil -->
+    <div class="hud-panel omni-dock">
+      <div class="omni-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="omniSearchInput" type="search" class="search-input" placeholder="Şehir, eser, şahsiyet ara... (Ctrl+K)" autocomplete="off" />
+          <button id="clearSearchBtn" type="button" class="search-clear hidden" aria-label="Temizle">✕</button>
+        </div>
+
+        <select id="regionSelect" class="chip-btn" aria-label="Bölge Filtresi" style="background:rgba(4,7,15,0.85);">
+          <option value="all">Tüm Bölgeler</option>
+          <option value="turkiye">Türkiye</option>
+          <option value="avrupa">Avrupa</option>
+          <option value="asya">Asya &amp; O. Doğu</option>
+          <option value="amerika">Amerika</option>
+          <option value="afrika">Afrika</option>
+        </select>
+
+        <button id="openHubBtn" type="button" class="chip-btn chip-hub">
+          <span>🧭</span>
+          <span id="openHubLabel">Keşif Merkezi</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+          <button id="langBtnTr" type="button" class="lang-opt active">TR</button>
+          <button id="langBtnEn" type="button" class="lang-opt">EN</button>
+        </div>
+      </div>
+
+      <div class="omni-row">
+        <button id="catAllBtn" type="button" class="chip-btn active" data-cat="all">Tümü</button>
+        <button id="catHistBtn" type="button" class="chip-btn" data-cat="tarih">Tarih</button>
+        <button id="catLitBtn" type="button" class="chip-btn" data-cat="edebiyat">Edebiyat</button>
+        <button id="catWarBtn" type="button" class="chip-btn" data-cat="savaslar">⚔️ Savaşlar</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="searchDropdown" class="hud-panel search-dropdown hidden custom-scroll"></div>
+
+  <!-- SAĞ HIZLI ARAÇ SÜTUNU -->
+  <aside class="hud-panel tool-rail" aria-label="Harita Araçları">
+    <button id="engineToggleBtn" type="button" class="tool-btn" title="Harita Motoru">
+      <span>🌐</span>
+      <span id="engineModeTag" class="mini-tag">3D</span>
+    </button>
+    <button id="themeToggleBtn" type="button" class="tool-btn" title="Harita Teması">
+      <span>🎨</span>
+      <span id="themeModeTag" class="mini-tag">SAT</span>
+    </button>
+    <button id="rotateToggleBtn" type="button" class="tool-btn" title="Otomatik Dönüş">⟳</button>
+    <button id="compassResetBtn" type="button" class="tool-btn" title="Kamerayı Sıfırla">🧭</button>
+    <button id="rulerToggleBtn" type="button" class="tool-btn" title="Mesafe Cetveli (X)">📏</button>
+    <button id="audioModalBtn" type="button" class="tool-btn" title="Akustik & Ses (M)">🎵</button>
+    <button id="zoomInBtn" type="button" class="tool-btn" title="Yakınlaş">+</button>
+    <button id="zoomOutBtn" type="button" class="tool-btn" title="Uzaklaş">−</button>
+  </aside>
+
+  <!-- ALT MERKEZ CHRONODOCK (TUR + CETVEL + ÇAĞ ZAMAN TÜNELİ) -->
+  <div class="bottom-dock-wrap">
+    <div id="tourBanner" class="hud-panel tour-banner hidden"></div>
+    <div id="rulerBanner" class="hud-panel ruler-banner hidden"></div>
+
+    <nav class="hud-panel chrono-dock" aria-label="Zaman Tüneli">
+      <button id="eraAllBtn" type="button" class="chip-btn active" data-era="all">Tüm Çağlar</button>
+      <button id="eraAntikBtn" type="button" class="chip-btn" data-era="antik">🏛️ Antik Çağ</button>
+      <button id="eraOrtacagBtn" type="button" class="chip-btn" data-era="ortacag">⚔️ Orta Çağ</button>
+      <button id="eraRonesansBtn" type="button" class="chip-btn" data-era="ronesans">🎭 Rönesans</button>
+      <button id="eraYuzvil19Btn" type="button" class="chip-btn" data-era="yuzvil19">📜 19. Yüzyıl</button>
+      <button id="eraModernBtn" type="button" class="chip-btn" data-era="modern">🚀 Modern Çağ</button>
+      <button id="timeTravelBtn" type="button" class="chip-btn chip-hub">
+        <span>▶</span>
+        <span id="timeTravelLabel">Zaman Yolculuğu</span>
+      </button>
+      <button id="todayHistBtn" type="button" class="chip-btn">
+        <span>📅</span>
+        <span id="todayHistLabel">Tarihte Bugün</span>
+        <span id="todayDateBadge" style="font-family:var(--font-mono);font-size:9.5px;color:var(--gold-bright);"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- EDİTORYAL HİKÂYE KARTI (MASAÜSTÜ) / KAYDIRILABİLİR BOTTOM SHEET (MOBİL) -->
+  <section id="editorialSheet" class="hud-panel editorial-sheet is-closed" aria-label="Durak Detayları">
+    <div id="sheetDragHandle" class="sheet-drag-handle" title="Boyutu Değiştir">
+      <div class="sheet-drag-pill"></div>
+    </div>
+
+    <div class="sheet-header">
+      <div style="min-width:0;flex:1;">
+        <div id="sheetSubtitle" style="font-size:11px;font-family:var(--font-mono);color:var(--gold-bright);"></div>
+        <h2 id="sheetTitle" style="font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.3;margin-top:2px;"></h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button id="sheetFavBtn" type="button" class="chip-btn" aria-label="Favori">☆</button>
+        <button id="sheetCloseBtn" type="button" class="chip-btn" aria-label="Kapat">✕</button>
+      </div>
+    </div>
+
+    <div class="sheet-body custom-scroll">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span id="sheetGalleryLbl" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);">Galeri</span>
+          <button id="sheetZoomImgBtn" type="button" class="chip-btn" style="padding:2px 8px;font-size:10px;">🔍 Büyüt</button>
+        </div>
+        <div class="cover-frame">
+          <img id="sheetCoverImg" alt="Durak Görseli" class="cursor-pointer" />
+          <div class="cover-overlay">
+            <span id="sheetSlideBadge" class="brand-badge"></span>
+            <div id="sheetSlideTitle" style="font-size:12.5px;font-weight:700;color:#fff;margin-top:3px;"></div>
+            <div id="sheetSlideCaption" style="font-size:11px;color:#cbd5e1;"></div>
+          </div>
+        </div>
+        <div id="sheetSlideDots" style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;"></div>
+      </div>
+
+      <div id="sheetWarSection" class="hidden"></div>
+
+      <div>
+        <h3 id="sheetAnalysisLbl" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);margin-bottom:5px;">Akademik Analiz</h3>
+        <p id="sheetDesc" style="font-size:13px;line-height:1.65;color:#e2e8f0;"></p>
+      </div>
+
+      <div>
+        <h3 id="sheetQuoteLbl" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);margin-bottom:5px;">Dönem Alıntısı</h3>
+        <blockquote id="sheetQuote" class="quote-card"></blockquote>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px;">
+          <h3 id="sheetFiguresLbl" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);">Şahsiyetler &amp; Eserler</h3>
+          <span id="sheetFiguresHint" style="font-size:10px;color:#94a3b8;">Detay için tıklayın</span>
+        </div>
+        <div id="sheetFiguresList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <button id="sheetPrevBtn" type="button" class="chip-btn">◀ Önceki</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="sheetStepPos" style="font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;"></span>
+        <button id="sheetCiteBtn" type="button" class="chip-btn active">📚 Atıf</button>
+      </div>
+      <button id="sheetNextBtn" type="button" class="chip-btn">Sonraki ▶</button>
+    </div>
+  </section>
+
+  <!-- KEŞİF MERKEZİ MODALI (ROTALAR, TİCARET, İMPARATORLUKLAR, TARİHTE BUGÜN, KARŞILAŞTIR, YARIŞMA, ATIF) -->
+  <div id="hubModalOverlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="hud-panel hub-dialog">
+      <div class="sheet-header">
+        <h2 id="hubModalTitle" style="font-family:var(--font-display);font-size:16px;color:var(--gold-bright);">Keşif Merkezi</h2>
+        <button id="closeHubModalBtn" type="button" class="chip-btn">✕</button>
+      </div>
+      <div id="hubTabsBar" class="hub-tabs"></div>
+      <div id="hubContent" class="hub-content custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ŞAHSİYET & ESER ANSİKLOPEDİ MODALI -->
+  <div id="figureModalOverlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="hud-panel hub-dialog" style="width:min(680px,100%);">
+      <div class="sheet-header">
+        <div>
+          <h2 id="figModalTitle" style="font-family:var(--font-display);font-size:17px;color:var(--gold-bright);"></h2>
+          <div id="figModalSub" style="font-size:11px;color:#94a3b8;margin-top:2px;"></div>
+        </div>
+        <button id="closeFigureModalBtn" type="button" class="chip-btn">✕</button>
+      </div>
+      <div class="hub-content custom-scroll" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="cover-frame" style="aspect-ratio:16/8;">
+          <img id="figModalImg" alt="Şahsiyet Görseli" />
+        </div>
+        <div id="figModalCurated"></div>
+        <div>
+          <a id="figWikiLink" href="#" target="_blank" rel="noopener noreferrer" class="chip-btn active hidden" style="text-decoration:none;width:fit-content;"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AKUSTİK ORTAM MODALI -->
+  <div id="audioModalOverlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="hud-panel hub-dialog" style="width:min(460px,100%);">
+      <div class="sheet-header">
+        <div>
+          <h2 id="audioModalTitle" style="font-family:var(--font-display);font-size:15px;color:var(--gold-bright);">Akustik</h2>
+          <div id="audioModalSub" style="font-size:11px;color:#94a3b8;margin-top:2px;"></div>
+        </div>
+        <button id="closeAudioModalBtn" type="button" class="chip-btn">✕</button>
+      </div>
+      <div class="hub-content" style="display:flex;flex-direction:column;gap:10px;">
+        <div id="audioPresetsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div style="display:flex;align-items:center;gap:10px;padding-top:6px;">
+          <span style="font-size:12px;">🔊</span>
+          <input id="audioVolSlider" type="range" min="0" max="1" step="0.05" value="0.22" style="flex:1;" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="audioMuteToggleBtn" type="button" class="chip-btn active" style="flex:1;justify-content:center;"></button>
+          <button id="audioTestBtn" type="button" class="chip-btn" style="flex:1;justify-content:center;">🔔 Test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GÖRSEL BÜYÜTME LIGHTBOX -->
+  <div id="imageLightbox" class="modal-backdrop hidden" style="z-index:95;">
+    <div style="position:relative;max-width:92vw;max-height:90vh;display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <button id="closeLightboxBtn" type="button" class="chip-btn active" style="align-self:flex-end;">✕</button>
+      <img id="lightboxImg" alt="Büyütülmüş Görsel" style="max-width:92vw;max-height:78vh;border-radius:14px;border:1px solid var(--border-gold);" />
+      <div id="lightboxCaption" style="font-size:12.5px;color:#e2e8f0;text-align:center;max-width:720px;"></div>
+    </div>
+  </div>
+
+  <!-- VERİ VE MODÜL BETİKLERİ (Sıfır derleme adımı, doğrudan tarayıcıda çalışır) -->
+  <script src="./data/atlas-stops.js"></script>
+  <script src="./data/atlas-wars-galleries.js"></script>
+  <script src="./data/atlas-layers-content.js"></script>
+  <script src="./data/world-land-lite.js"></script>
+  <script src="./data/i18n.js"></script>
+
+  <script src="./js/core/state.js"></script>
+  <script src="./js/core/geo-utils.js"></script>
+  <script src="./js/audio/soundscape.js"></script>
+  <script src="./js/engine/maplibre-engine.js"></script>
+  <script src="./js/engine/canvas2d-engine.js"></script>
+  <script src="./js/engine/spatial-controller.js"></script>
+  <script src="./js/ui/editorial-sheet.js"></script>
+  <script src="./js/ui/exploration-hub.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
