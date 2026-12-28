@@ -287,7 +287,7 @@
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '18px sans-serif';
-    ctx.fillText('Akademik Danışman: Öğr. Gör. Dr. Ayşegül Elçi • Geliştirici: Bayram Akpamukçu & Sami Yusuf Maral', 600, 660);
+    ctx.fillText('Proje Yürütücüsü: Öğr. Gör. Dr. Ayşegül Elçi • Geliştirici: Bayram Akpamukçu & Sami Yusuf Maral', 600, 660);
 
     const a = document.createElement('a');
     a.download = 'tubitak-atlas-sertifika.png';
